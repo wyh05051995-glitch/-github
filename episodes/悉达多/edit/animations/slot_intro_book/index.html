@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=960" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { box-sizing: border-box; }
+      @font-face { font-family: "Noto Serif CJK SC"; src: local("SimSun"); }
+      @font-face { font-family: "Songti SC"; src: local("SimSun"); }
+      @font-face { font-family: "SimSun"; src: local("SimSun"); }
+      @font-face { font-family: "Microsoft YaHei"; src: local("Microsoft YaHei"); }
+      html, body { width: 720px; height: 960px; margin: 0; overflow: hidden; background: #07131F; }
+      body { color: #F4F0E6; font-family: "Noto Serif CJK SC", "Songti SC", SimSun, serif; }
+      #root { position: relative; width: 720px; height: 960px; overflow: hidden; background: #07131F; }
+      .night { position: absolute; inset: 0; background: radial-gradient(ellipse at 74% 12%, rgba(48, 89, 110, .64), rgba(7, 19, 31, 0) 39%), radial-gradient(ellipse at 17% 88%, rgba(16, 42, 59, .92), rgba(7, 19, 31, 0) 48%), #07131F; }
+      .grain { position: absolute; inset: -16px; opacity: .15; background-image: radial-gradient(rgba(244,240,230,.36) .65px, rgba(244,240,230,0) .8px); background-size: 10px 10px; mix-blend-mode: soft-light; }
+      .brand { position: absolute; top: 62px; left: 58px; z-index: 5; color: #C9A66B; font-family: "Microsoft YaHei", sans-serif; font-size: 18px; letter-spacing: .30em; }
+      .route { position: absolute; top: 103px; left: 58px; width: 606px; height: 1px; z-index: 5; background: rgba(201,166,107,.55); transform-origin: left center; }
+      .spoken { position: absolute; top: 154px; left: 58px; right: 58px; z-index: 5; color: #F4F0E6; font-size: 48px; font-weight: 500; line-height: 1.18; letter-spacing: .07em; }
+      .sub { position: absolute; top: 226px; left: 60px; z-index: 5; color: rgba(216,212,201,.72); font-family: "Microsoft YaHei", sans-serif; font-size: 15px; letter-spacing: .24em; }
+      .book-stage { position: absolute; left: 42px; top: 312px; width: 636px; height: 492px; z-index: 3; perspective: 1750px; }
+      .shadow { position: absolute; left: 64px; right: 36px; bottom: -24px; height: 66px; border-radius: 50%; background: rgba(0,0,0,.42); filter: blur(16px); }
+      .book { position: absolute; inset: 0; transform-style: preserve-3d; }
+      .spine { position: absolute; left: 311px; top: 4px; width: 16px; height: 470px; z-index: 20; background: linear-gradient(90deg, #6e6559, #D8D4C9 45%, #746b5e); box-shadow: 0 2px 12px rgba(0,0,0,.48); }
+      .left-board, .right-board { position: absolute; top: 10px; width: 304px; height: 462px; overflow: hidden; background: #D8D4C9; box-shadow: inset 0 0 0 2px rgba(84,75,65,.22), 0 16px 28px rgba(0,0,0,.34); }
+      .left-board { left: 8px; transform: skewY(1.2deg); border-radius: 7px 0 0 8px; }
+      .right-board { left: 327px; transform: skewY(-1.2deg); border-radius: 0 7px 8px 0; }
+      .left-board::before, .right-board::before { content: ""; position: absolute; inset: 13px; border: 1px solid rgba(7,19,31,.22); }
+      .left-board::after { content: "已翻过的夜晚"; position: absolute; left: 34px; bottom: 34px; color: rgba(7,19,31,.55); font-family: "Microsoft YaHei", sans-serif; font-size: 15px; letter-spacing: .18em; }
+      .page-thickness { position: absolute; left: 20px; top: 19px; width: 286px; height: 444px; background: repeating-linear-gradient(0deg, #D8D4C9 0 3px, #c6c0b4 3px 4px); box-shadow: 9px 0 14px rgba(0,0,0,.16); }
+      .leaf { position: absolute; left: 327px; top: 10px; width: 304px; height: 462px; z-index: 10; transform-origin: left center; transform-style: preserve-3d; backface-visibility: hidden; }
+      .paper { position: absolute; inset: 0; padding: 21px; border-radius: 0 7px 8px 0; overflow: hidden; backface-visibility: hidden; background: #D8D4C9; box-shadow: inset 0 0 0 2px rgba(84,75,65,.22), 0 15px 25px rgba(0,0,0,.28); }
+      .paper::after { content: ""; position: absolute; inset: 13px; border: 1px solid rgba(244,240,230,.5); pointer-events: none; }
+      .back { transform: rotateY(180deg); background: #c8c2b7; }
+      .cover { position: relative; height: 100%; padding: 34px 27px 28px; overflow: hidden; color: #F4F0E6; display: flex; flex-direction: column; justify-content: space-between; background-position: center; background-size: cover; background-repeat: no-repeat; }
+      .cover::before { content: ""; position: absolute; inset: 0; opacity: .8; }
+      .cover > * { position: relative; z-index: 1; opacity: 0; }
+      .cover-kicker { font-family: "Microsoft YaHei", sans-serif; font-size: 13px; letter-spacing: .18em; color: #C9A66B; }
+      .cover-title { max-width: 220px; font-size: 45px; line-height: 1.17; letter-spacing: .025em; text-shadow: 0 4px 15px rgba(0,0,0,.25); }
+      .cover-author { font-family: "Microsoft YaHei", sans-serif; font-size: 16px; letter-spacing: .12em; color: rgba(244,240,230,.86); }
+      .c1 { background-image: url("media/covers/steppenwolf.jpg"); }.c1::before,
+      .c2::before, .c3::before, .c4::before, .c5::before, .c6::before, .c7::before { display: none; }
+      .c2 { background-image: url("media/covers/moon-and-sixpence.jpg"); }
+      .c3 { background-image: url("media/covers/unbearable-lightness.jpg"); }
+      .c4 { background-image: url("media/covers/zarathustra.jpg"); }
+      .c5 { background-image: url("media/covers/alchemist.jpg"); }
+      .c6 { background-image: url("media/covers/outsider.jpg"); }
+      .c7 { background-image: url("media/covers/siddhartha.jpg"); }
+      .final-mark { color: #C9A66B; font-size: 14px; font-family: "Microsoft YaHei", sans-serif; letter-spacing: .2em; }
+      .arrival { position: absolute; left: 58px; bottom: 86px; z-index: 5; color: rgba(216,212,201,.76); font-family: "Microsoft YaHei", sans-serif; font-size: 16px; letter-spacing: .18em; }
+      .fade { position: absolute; inset: 0; z-index: 30; background: #07131F; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <main id="root" data-composition-id="thick-book-intro" data-start="0" data-duration="7.2" data-width="720" data-height="960">
+      <div class="night" data-layout-ignore></div><div class="grain" data-layout-ignore></div>
+      <div class="brand">夜 航 书 影</div><div class="route" data-layout-ignore></div>
+      <div class="spoken">今晚，翻开这一页。</div><div class="sub">ONE BOOK BEFORE SLEEP</div>
+      <div class="book-stage">
+        <div class="shadow" data-layout-ignore></div>
+        <div class="book">
+          <div class="left-board"><div class="page-thickness" data-layout-ignore></div></div><div class="right-board"></div><div class="spine" data-layout-ignore></div>
+          <div class="leaf l7" data-layout-ignore><div class="paper"><article class="cover c7"><div class="final-mark">TONIGHT'S BOOK</div><div class="cover-title">《悉达多》</div><div class="cover-author">赫尔曼·黑塞 / 著</div></article></div></div>
+          <div class="leaf l6" data-layout-ignore><div class="paper"><article class="cover c6"><div class="cover-kicker">NIGHT READING / 06</div><div class="cover-title">《局外人》</div><div class="cover-author">阿尔贝·加缪 / 著</div></article></div><div class="paper back"></div></div>
+          <div class="leaf l5" data-layout-ignore><div class="paper"><article class="cover c5"><div class="cover-kicker">NIGHT READING / 05</div><div class="cover-title">《牧羊少年奇幻之旅》</div><div class="cover-author">保罗·柯艾略 / 著</div></article></div><div class="paper back"></div></div>
+          <div class="leaf l4" data-layout-ignore><div class="paper"><article class="cover c4"><div class="cover-kicker">NIGHT READING / 04</div><div class="cover-title">《查拉图斯特拉如是说》</div><div class="cover-author">弗里德里希·尼采 / 著</div></article></div><div class="paper back"></div></div>
+          <div class="leaf l3" data-layout-ignore><div class="paper"><article class="cover c3"><div class="cover-kicker">NIGHT READING / 03</div><div class="cover-title">《不能承受的生命之轻》</div><div class="cover-author">米兰·昆德拉 / 著</div></article></div><div class="paper back"></div></div>
+          <div class="leaf l2" data-layout-ignore><div class="paper"><article class="cover c2"><div class="cover-kicker">NIGHT READING / 02</div><div class="cover-title">《月亮与六便士》</div><div class="cover-author">威廉·萨默塞特·毛姆 / 著</div></article></div><div class="paper back"></div></div>
+          <div class="leaf l1" data-layout-ignore><div class="paper"><article class="cover c1"><div class="cover-kicker">NIGHT READING / 01</div><div class="cover-title">《荒原狼》</div><div class="cover-author">赫尔曼·黑塞 / 著</div></article></div><div class="paper back"></div></div>
+        </div>
+      </div>
+      <div class="arrival">本集｜《悉达多》</div><div class="fade" data-layout-ignore></div>
+    </main>
+    <script>
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+      tl.from('.brand', { opacity: 0, x: -18, duration: .46, ease: 'expo.out' }, .18);
+      tl.from('.route', { scaleX: 0, duration: .74, ease: 'sine.inOut' }, .28);
+      tl.from('.spoken', { opacity: 0, y: 20, duration: .72, ease: 'power3.out' }, .44);
+      tl.from('.sub', { opacity: 0, letterSpacing: '.42em', duration: .54, ease: 'circ.out' }, .72);
+      tl.from('.book-stage', { opacity: 0, y: 36, rotationX: 4, duration: .9, ease: 'expo.out' }, 1.34);
+      tl.to('.book-stage', { y: -5, duration: 1.35, ease: 'sine.inOut' }, 2.26);
+      tl.to('.l1', { rotationY: -180, duration: .52, ease: 'power2.inOut' }, 3.12);
+      tl.to('.l2', { rotationY: -180, duration: .52, ease: 'power2.inOut' }, 3.58);
+      tl.to('.l3', { rotationY: -180, duration: .52, ease: 'power2.inOut' }, 4.04);
+      tl.to('.l4', { rotationY: -180, duration: .52, ease: 'power2.inOut' }, 4.50);
+      tl.to('.l5', { rotationY: -180, duration: .52, ease: 'power2.inOut' }, 4.96);
+      tl.to('.l6', { rotationY: -180, duration: .58, ease: 'power2.inOut' }, 5.42);
+      tl.from('.arrival', { opacity: 0, x: 14, duration: .42, ease: 'sine.out' }, 6.14);
+      tl.to('.fade', { opacity: 1, duration: .42, ease: 'sine.in' }, 6.78);
+      window.__timelines['thick-book-intro'] = tl;
+    </script>
+  </body>
+</html>

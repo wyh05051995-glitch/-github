@@ -1,0 +1,9 @@
+[
+  {"slot": "01", "title": "荒原狼", "author": "赫尔曼·黑塞", "file": "covers/steppenwolf.jpg", "source": "https://image12.bookschina.com/2022/20221013/1/8943410.jpg"},
+  {"slot": "02", "title": "月亮与六便士", "author": "威廉·萨默塞特·毛姆", "file": "covers/moon-and-sixpence.jpg", "source": "https://images.bookuu.com/book/C/02377/3761737-fm.jpg"},
+  {"slot": "03", "title": "不能承受的生命之轻", "author": "米兰·昆德拉", "file": "covers/unbearable-lightness.jpg", "source": "https://covers.openlibrary.org/b/isbn/9780060932138-L.jpg"},
+  {"slot": "04", "title": "查拉图斯特拉如是说", "author": "弗里德里希·尼采", "file": "covers/zarathustra.jpg", "source": "https://covers.openlibrary.org/b/isbn/9780140441185-L.jpg"},
+  {"slot": "05", "title": "牧羊少年奇幻之旅", "author": "保罗·柯艾略", "file": "covers/alchemist.jpg", "source": "https://covers.openlibrary.org/b/isbn/9780061122415-L.jpg"},
+  {"slot": "06", "title": "局外人", "author": "阿尔贝·加缪", "file": "covers/outsider.jpg", "source": "https://covers.openlibrary.org/b/isbn/9780679720201-L.jpg"},
+  {"slot": "target-example", "title": "悉达多", "author": "赫尔曼·黑塞", "file": "covers/siddhartha.jpg", "source": "https://covers.openlibrary.org/b/isbn/9780553208849-L.jpg"}
+]
