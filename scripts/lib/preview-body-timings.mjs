@@ -19,6 +19,10 @@ export function resolvePreviewBodyTimings(raw, {
   expectedOrders,
   fallbackDuration,
 }) {
+  const captionOffsetSeconds = Number(raw.captionOffsetSeconds || 0);
+  if (!Number.isFinite(captionOffsetSeconds) || captionOffsetSeconds < 0) {
+    return fallback(fallbackDuration, "Ignoring body timings because captionOffsetSeconds is invalid; using script duration hints");
+  }
   if (raw.scriptVersion && raw.scriptVersion !== version) {
     return fallback(fallbackDuration, `Ignoring body timings for ${raw.scriptVersion}; using script duration hints for ${version}`);
   }
@@ -71,7 +75,14 @@ export function resolvePreviewBodyTimings(raw, {
     previous = caption;
   }
 
-  const byOrder = new Map(captions.map((item) => [Number(item.order), item]));
+  // A reviewed manual offset may be used when silence detection locks onto a
+  // noise floor before the spoken opener. Keep the source timings intact for
+  // auditability, and constrain the visible cue to the verified audio length.
+  const byOrder = new Map(captions.map((item) => {
+    const start = Math.min(item.start + captionOffsetSeconds, fallbackDuration);
+    const end = Math.min(item.end + captionOffsetSeconds, fallbackDuration);
+    return [Number(item.order), { ...item, start, end: Math.max(end, start) }];
+  }));
   const reviewWarning = raw.alignment?.requiresAgentReview
     ? `Body timings need Agent review (${raw.alignment.method || "unknown method"}): ${raw.alignment.reason || "low-confidence ASR alignment"}`
     : "";

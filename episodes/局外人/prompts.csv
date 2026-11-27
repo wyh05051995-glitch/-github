@@ -1,0 +1,7 @@
+name,tool,source,caption_orders,subject,scene_composition,color_direction,review_status
+result-bridge.png,built-in-imagegen,generated,1,"背对镜头的独处者","老旧公寓门口通向强烈日光，人物居中偏下，顶部留给标题","粉笔白;褪色沙色;蓝灰","approved"
+atmosphere-1.png,built-in-imagegen,generated,2-5,"未发送消息的手机与凌乱床铺","夜间卧室，手机位于前景，窗外有雨","深海军蓝;炭黑;冷白","approved"
+atmosphere-2.png,built-in-imagegen,generated,6-9,"两只无人触碰的杯子与信封","清晨厨房木桌，空位彼此相对","灰绿;褪色奶油色;柔灰","approved"
+atmosphere-3.png,built-in-imagegen,generated,10-13,"海边咖啡馆里的独坐者","从玻璃外望入，人物小而偏右，海岸在左侧","粉笔白;浅沙色;褪色青绿","approved"
+atmosphere-4.png,built-in-imagegen,generated,14-17,"雨夜人群中的静止身影","高角度斑马线，周围人群运动模糊","靛蓝;湿沥青黑;琥珀金","approved"
+atmosphere-5.png,built-in-imagegen,generated,18-22,"面向城市的空椅子","蓝调时刻的屋顶，椅子偏下，大片天空留白","钴蓝;混凝土灰;暖黄窗光","approved"

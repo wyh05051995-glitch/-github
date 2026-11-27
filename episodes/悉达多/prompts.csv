@@ -1,0 +1,7 @@
+name,tool,source,caption_orders,subject,scene_composition,color_direction,review_status
+result-bridge.png,built-in-imagegen,generated,1,"河岸上的独行旅人和小舟","旅人背对镜头位于下方，小舟在右下，广阔夜空为标题留白","靛蓝;炭黑;琥珀金","approved"
+atmosphere-1.png,built-in-imagegen,generated,2-6,"晨雾中沿河远去的旅人","人物在下半部的小径上远行，上半部雾林留给字幕","灰绿;蓝灰;淡金","approved"
+atmosphere-2.png,built-in-imagegen,generated,7-10,"凝视水中倒影的独行者","人物靠右下，河面与暮色占据画面主体","紫蓝;黑灰;柔银","approved"
+atmosphere-3.png,built-in-imagegen,generated,11-14,"雾河上的空木舟","木舟在下方，山雾和夜空形成大面积字幕区","深蓝;板岩灰;银白","approved"
+atmosphere-4.png,built-in-imagegen,generated,15-18,"雨夜河岸上聆听水声的旅人","背影站在下方河石上，雨幕与远山占据上半部","午夜蓝;湿炭黑;暗琥珀","approved"
+atmosphere-5.png,built-in-imagegen,generated,19-22,"晨光中的空舟和涟漪","空舟停在左下，平静河面与晨光留给结尾字幕","珍珠灰;浅蓝;柔金","approved"

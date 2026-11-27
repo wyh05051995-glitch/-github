@@ -13,9 +13,17 @@ data/.book-pipeline-backup-*.csv
 assets/reference-videos/*
 !assets/reference-videos/文案与共鸣分析.md
 assets/models/
-# Local episode outputs
-episodes/*
-!episodes/README.md
+# Episode source assets: keep scripts, prompts, images, and approved audio in Git.
+# Rendered videos and local review/state caches are rebuilt on each machine.
+episodes/*/renders/
+episodes/*/edit/
+episodes/*/asr/
+episodes/*/workflow-state.json
+episodes/*/production-report.json
+
+# Local render outputs and bundled binaries
+renders/
+tools/
 
 # Local agent/plugin state
 .agents/

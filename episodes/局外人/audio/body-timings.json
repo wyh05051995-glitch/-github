@@ -1,0 +1,156 @@
+{
+  "scriptVersion": "B",
+  "duration": 47.26,
+  "source": "script.csv subtitle truth with silence-boundary",
+  "captionOffsetSeconds": 1,
+  "audio": "episodes\\局外人\\audio\\body-voiceover.mp3",
+  "audioFingerprint": {
+    "size": 1135341,
+    "mtimeMs": 1795689055052,
+    "sha256": "7d36f5f71fce6a063459655ff2246a5b6bd237d47df5385a6489965c5a702e20"
+  },
+  "scriptFingerprint": {
+    "size": 698,
+    "mtimeMs": 1795688055968,
+    "sha256": "5975714db3a4781e2bd204d159b4fd4b54085cfc9322c71b705692128c18904e"
+  },
+  "silence": {
+    "noise": "-35dB",
+    "duration": 0.18
+  },
+  "alignment": {
+    "method": "silence-boundary",
+    "speechSegments": 23,
+    "silenceDetectionAvailable": true,
+    "requiresAgentReview": true,
+    "fallbackReason": "Found 23 speech segments for 21 script body rows; merged the shortest adjacent gaps to match."
+  },
+  "captions": [
+    {
+      "order": 2,
+      "start": 0.35,
+      "end": 1.05,
+      "text": "你有没有过这样的夜晚"
+    },
+    {
+      "order": 3,
+      "start": 1.83,
+      "end": 3.1,
+      "text": "消息停在输入框里"
+    },
+    {
+      "order": 4,
+      "start": 4.16,
+      "end": 5.53,
+      "text": "很久都不知道该发给谁"
+    },
+    {
+      "order": 5,
+      "start": 6.43,
+      "end": 7.95,
+      "text": "不是没有人可找"
+    },
+    {
+      "order": 6,
+      "start": 9.06,
+      "end": 10.19,
+      "text": "只是忽然觉得"
+    },
+    {
+      "order": 7,
+      "start": 11.22,
+      "end": 12.27,
+      "text": "谁也不会真正懂"
+    },
+    {
+      "order": 8,
+      "start": 13.14,
+      "end": 14.23,
+      "text": "你开始把话说得很轻"
+    },
+    {
+      "order": 9,
+      "start": 15.21,
+      "end": 16.76,
+      "text": "连难过都练习着自己消化"
+    },
+    {
+      "order": 10,
+      "start": 17.66,
+      "end": 19.5,
+      "text": "加缪把这种疏离"
+    },
+    {
+      "order": 11,
+      "start": 20.58,
+      "end": 23.4,
+      "text": "写进了局外人"
+    },
+    {
+      "order": 12,
+      "start": 24.11,
+      "end": 25.74,
+      "text": "默尔索不擅长表演悲伤"
+    },
+    {
+      "order": 13,
+      "start": 26.64,
+      "end": 27.67,
+      "text": "也不愿把感受"
+    },
+    {
+      "order": 14,
+      "start": 28.52,
+      "end": 29.89,
+      "text": "变成别人期待的样子"
+    },
+    {
+      "order": 15,
+      "start": 31.11,
+      "end": 33.03,
+      "text": "于是他像站在人群里"
+    },
+    {
+      "order": 16,
+      "start": 33.83,
+      "end": 35.23,
+      "text": "却始终隔着一层玻璃"
+    },
+    {
+      "order": 17,
+      "start": 36.35,
+      "end": 37.22,
+      "text": "我们害怕的"
+    },
+    {
+      "order": 18,
+      "start": 38,
+      "end": 38.99,
+      "text": "也许不是一个人"
+    },
+    {
+      "order": 19,
+      "start": 40.04,
+      "end": 40.85,
+      "text": "而是发现"
+    },
+    {
+      "order": 20,
+      "start": 41.84,
+      "end": 43.07,
+      "text": "就算身边很热闹"
+    },
+    {
+      "order": 21,
+      "start": 44.07,
+      "end": 44.96,
+      "text": "也没有一个地方"
+    },
+    {
+      "order": 22,
+      "start": 45.69,
+      "end": 46.74,
+      "text": "可以放心做自己"
+    }
+  ]
+}

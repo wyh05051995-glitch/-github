@@ -1,0 +1,155 @@
+{
+  "scriptVersion": "A",
+  "duration": 39.26,
+  "source": "script.csv subtitle truth with silence-boundary",
+  "audio": "episodes\\悉达多\\audio\\body-voiceover.mp3",
+  "audioFingerprint": {
+    "size": 943533,
+    "mtimeMs": 1795745787105,
+    "sha256": "12376f5496333a95833a4aeda320a2ea5a59a886761be6d67fcc1a37e6ae1adc"
+  },
+  "scriptFingerprint": {
+    "size": 620,
+    "mtimeMs": 1795743419565,
+    "sha256": "2faa4477e7686e082f26a4f49dd136d77b8f045a76d037d6e820fc5ad8aac1f7"
+  },
+  "silence": {
+    "noise": "-35dB",
+    "duration": 0.18
+  },
+  "alignment": {
+    "method": "silence-boundary",
+    "speechSegments": 21,
+    "silenceDetectionAvailable": true,
+    "requiresAgentReview": false,
+    "fallbackReason": null
+  },
+  "captions": [
+    {
+      "order": 2,
+      "start": 0.37,
+      "end": 1.14,
+      "text": "有一阵子"
+    },
+    {
+      "order": 3,
+      "start": 1.78,
+      "end": 2.79,
+      "text": "你会忽然不知道"
+    },
+    {
+      "order": 4,
+      "start": 3.43,
+      "end": 4.5,
+      "text": "自己为什么这么累"
+    },
+    {
+      "order": 5,
+      "start": 5.41,
+      "end": 6.59,
+      "text": "日子没有出大事"
+    },
+    {
+      "order": 6,
+      "start": 7.41,
+      "end": 8.67,
+      "text": "可心里像丢了什么"
+    },
+    {
+      "order": 7,
+      "start": 9.65,
+      "end": 10.91,
+      "text": "你照着别人说的路"
+    },
+    {
+      "order": 8,
+      "start": 11.52,
+      "end": 12.5,
+      "text": "认真往前走"
+    },
+    {
+      "order": 9,
+      "start": 13.29,
+      "end": 14.75,
+      "text": "却越来越听不见自己"
+    },
+    {
+      "order": 10,
+      "start": 15.49,
+      "end": 16.7,
+      "text": "悉达多里的少年"
+    },
+    {
+      "order": 11,
+      "start": 17.37,
+      "end": 18.44,
+      "text": "也曾拥有答案"
+    },
+    {
+      "order": 12,
+      "start": 19.32,
+      "end": 20.19,
+      "text": "他学过经文"
+    },
+    {
+      "order": 13,
+      "start": 20.84,
+      "end": 21.57,
+      "text": "离开过家"
+    },
+    {
+      "order": 14,
+      "start": 22.32,
+      "end": 23.72,
+      "text": "经历过清贫和欲望"
+    },
+    {
+      "order": 15,
+      "start": 24.53,
+      "end": 25.57,
+      "text": "也失去过自己"
+    },
+    {
+      "order": 16,
+      "start": 26.52,
+      "end": 27.5,
+      "text": "最后才明白"
+    },
+    {
+      "order": 17,
+      "start": 28.33,
+      "end": 28.98,
+      "text": "有些路"
+    },
+    {
+      "order": 18,
+      "start": 29.68,
+      "end": 30.82,
+      "text": "没人能替你走完"
+    },
+    {
+      "order": 19,
+      "start": 31.66,
+      "end": 32.44,
+      "text": "有些答案"
+    },
+    {
+      "order": 20,
+      "start": 33.18,
+      "end": 34.45,
+      "text": "也不能靠别人告诉"
+    },
+    {
+      "order": 21,
+      "start": 35.35,
+      "end": 36.32,
+      "text": "真正的平静"
+    },
+    {
+      "order": 22,
+      "start": 37.18,
+      "end": 38.88,
+      "text": "是你愿意听见自己的声音"
+    }
+  ]
+}

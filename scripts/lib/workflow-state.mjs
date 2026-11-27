@@ -428,7 +428,9 @@ function assessArtifacts(episodeDir, step) {
     } catch {}
     const expectedCaptionOrders = scriptOrders.filter((order) => order !== 1);
     const captionOrders = Array.isArray(timings?.captions)
-      ? timings.captions.map((caption) => Number(caption.order))
+      ? timings.captions
+        .map((caption) => Number(caption.order))
+        .filter((order) => order !== 1)
       : [];
     const captionsMatchScript = expectedCaptionOrders.length > 0
       && captionOrders.length === expectedCaptionOrders.length

@@ -163,7 +163,10 @@ function readOptionalBodyTimings(version, rows) {
     version,
     scriptPath,
     voicePath: bodyVoicePath,
-    expectedOrders: rows.map((row) => row.order),
+    // The title card (order 1) is visual-only. Timings track spoken body rows.
+    expectedOrders: rows
+      .filter((row) => Number(row.order) !== 1)
+      .map((row) => row.order),
     fallbackDuration,
   });
   if (resolved.warning) console.warn(resolved.warning);

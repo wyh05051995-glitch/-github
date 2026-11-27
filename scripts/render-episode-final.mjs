@@ -159,11 +159,17 @@ const introScrollSfxDelayMs = Math.round(INTRO_SCROLL_SFX_START_SECONDS * 1000);
 const introScrollSfxFadeOutStart = Number((introScrollSfxDuration - INTRO_SCROLL_SFX_FADE_OUT_SECONDS).toFixed(2));
 
 function run(command, args, options = {}) {
-  const result = spawnSync(command, args, {
+  const spawnOptions = {
     cwd: options.cwd || ROOT,
     stdio: options.stdio || "inherit",
     shell: false,
-  });
+  };
+  // On Windows, Node cannot spawn npm's command shim directly with shell:false.
+  // Keep arguments separate and invoke the shim through cmd.exe instead.
+  const usesWindowsCmdShim = process.platform === "win32" && command === "npx";
+  const result = usesWindowsCmdShim
+    ? spawnSync(process.env.ComSpec || "cmd.exe", ["/d", "/s", "/c", "npx.cmd", ...args], spawnOptions)
+    : spawnSync(command, args, spawnOptions);
   if (result.status !== 0) {
     throw new WorkflowError(`${command} failed with status ${result.status ?? "unknown"}`, {
       code: "subprocess_failed",
@@ -270,6 +276,9 @@ function readBodyDuration() {
   }
   const scriptRows = readCsv(scriptPath).rows
     .filter((row) => row.version === scriptVersion)
+    // Order 1 is the title card; body-timings.json intentionally contains
+    // only spoken body captions, starting at order 2.
+    .filter((row) => Number(row.order) !== 1)
     .sort((left, right) => Number(left.order) - Number(right.order));
   const resolved = resolvePreviewBodyTimings(timings, {
     version: scriptVersion,

@@ -27,8 +27,12 @@ const WEREAD_SKILLS_URL = "https://weread.qq.com/r/weread-skills";
 const CONFIGURE_WEREAD = process.argv.includes("--configure-weread");
 
 function commandAvailable(command) {
+  const executable = process.platform === "win32" && command === "npx" ? "npx.cmd" : command;
   const args = command === "ffmpeg" ? ["-hide_banner", "-h"] : command === "ffprobe" ? ["-version"] : ["--version"];
-  const result = spawnSync(command, args, { stdio: "ignore", shell: false });
+  const windowsCmd = process.platform === "win32" && executable.endsWith(".cmd");
+  const result = windowsCmd
+    ? spawnSync(process.env.ComSpec || "cmd.exe", ["/d", "/s", "/c", executable, ...args], { stdio: "ignore", shell: false })
+    : spawnSync(executable, args, { stdio: "ignore", shell: false });
   return result.status === 0;
 }
 

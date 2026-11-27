@@ -1,0 +1,54 @@
+{
+  "candidates": [
+    {
+      "source_title": "我与地坛",
+      "author": "史铁生",
+      "source_channel": "web",
+      "category": "散文;文学",
+      "resonance_score": "high",
+      "emotion_theme": "孤独;命运;自我和解",
+      "selection_reason": "以独处与命运为核心，适合克制、安静而有余味的情绪表达",
+      "video_project": "book-video"
+    },
+    {
+      "source_title": "活着",
+      "author": "余华",
+      "source_channel": "web",
+      "category": "小说;文学",
+      "resonance_score": "high",
+      "emotion_theme": "苦难;生命;人性",
+      "selection_reason": "人物命运与生命韧性清晰，适合从普通人的无力感切入",
+      "video_project": "book-video"
+    },
+    {
+      "source_title": "局外人",
+      "author": "阿尔贝·加缪",
+      "source_channel": "web",
+      "category": "小说;哲学",
+      "resonance_score": "high",
+      "emotion_theme": "疏离;孤独;荒诞",
+      "selection_reason": "社会规训与个体疏离感鲜明，适合冷静的人性解读",
+      "video_project": "book-video"
+    },
+    {
+      "source_title": "人间失格",
+      "author": "太宰治",
+      "source_channel": "web",
+      "category": "小说;文学",
+      "resonance_score": "high",
+      "emotion_theme": "自我伪装;孤独;自我否定",
+      "selection_reason": "适合讨论讨好、伪装与无法融入的感受；文案需避免浪漫化自毁",
+      "video_project": "book-video"
+    },
+    {
+      "source_title": "百年孤独",
+      "author": "加西亚·马尔克斯",
+      "source_channel": "web",
+      "category": "小说;文学",
+      "resonance_score": "medium",
+      "emotion_theme": "孤独;家族;时间",
+      "selection_reason": "意象强、氛围感好，适合文学感更浓的人性主题视频",
+      "video_project": "book-video"
+    }
+  ]
+}
