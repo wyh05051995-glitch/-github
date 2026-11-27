@@ -5,6 +5,7 @@
 ## 固定资源
 
 - 六本候选书封：`media/covers/`，来源与书目信息见 `cover-sources.json`。
+- 翻页音效：`assets/sfx/paper-page-turn.wav`；每次翻页动作起始帧各叠加一次，建议音量为正文配音下的低存在感层。
 - 视觉与节奏：遵守项目根目录 `DESIGN.md`。
 
 ## 每集仅替换三项
